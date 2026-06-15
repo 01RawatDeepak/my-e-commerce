@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@source "../app/**/*.{ts,tsx}";
+@source "../components/**/*.{ts,tsx}";
+
+@layer base {
+  :root {
+    --color-background: #f1f3f6;
+    --color-on-background: #212121;
+    --color-primary: #2874f0;
+    --color-secondary: #fb641b;
+    --color-accent: #ffc107;
+    
+    --color-surface: #f1f3f6;
+    --color-on-surface: #212121;
+    --color-surface-container: #ffffff;
+    --color-surface-container-low: #f8f9fa;
+    --color-on-surface-variant: #878787;
+    
+    --color-outline: #e0e0e0;
+    --color-outline-variant: #f0f0f0;
+    --color-error: #ff3b30;
+  }
+
+  .dark {
+    --color-background: #0f1115;
+    --color-on-background: #f1f3f8;
+    --color-surface: #1a1c21;
+    --color-on-surface: #f1f3f8;
+    --color-surface-container: #24272e;
+    --color-surface-container-low: #1e2126;
+    --color-on-surface-variant: #9ca3af;
+    --color-outline: #374151;
+    --color-outline-variant: #2d323a;
+    --color-primary: #4b89ff;
+    --color-secondary: #ff7e3d;
+  }
+
+  * {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+  }
+  
+  html, body {
+    @apply bg-background text-on-surface antialiased transition-colors duration-500 font-body;
+  }
+}
+
+@theme {
+  /* Font families */
+  --font-display: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label-caps: "Inter", sans-serif;
+  --font-price-lg: "Inter", sans-serif;
+
+  /* Colors - Mapping to CSS Variables for dynamic theme switching */
+  --color-background: var(--color-background);
+  --color-on-background: var(--color-on-background);
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-accent: var(--color-accent);
+  
+  --color-surface: var(--color-surface);
+  --color-on-surface: var(--color-on-surface);
+  --color-surface-container: var(--color-surface-container);
+  --color-surface-container-low: var(--color-surface-container-low);
+  --color-on-surface-variant: var(--color-on-surface-variant);
+  
+  --color-outline: var(--color-outline);
+  --color-outline-variant: var(--color-outline-variant);
+  --color-error: var(--color-error);
+
+  /* Spacing & Utilities */
+  --spacing-container-padding: 2rem;
+  --spacing-breakpoint-lg: 1280px;
+
+  /* Custom Animations */
+  --animate-subtle-zoom: subtle-zoom 20s infinite alternate;
+  --animate-fade-in-up: fade-in-up 0.8s ease-out forwards;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes subtle-zoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+  }
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  --animate-marquee: marquee 30s linear infinite;
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-surface-container/10 backdrop-blur-2xl border border-outline/10 shadow-2xl;
+  }
+  .swiper-pagination-bullet {
+    @apply w-2 h-2 bg-on-surface/20 opacity-100 transition-all duration-300;
+  }
+  .swiper-pagination-bullet-active {
+    @apply w-8 bg-primary rounded-full;
+  }
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
