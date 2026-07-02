@@ -9,8 +9,8 @@
   :root {
     --color-background: #f1f3f6;
     --color-on-background: #212121;
-    --color-primary: #2874f0;
-    --color-secondary: #fb641b;
+    --color-primary: black;
+    --color-secondary: red;
     --color-accent: #ffc107;
     
     --color-surface: #f1f3f6;
@@ -34,8 +34,8 @@
     --color-on-surface-variant: #9ca3af;
     --color-outline: #374151;
     --color-outline-variant: #2d323a;
-    --color-primary: #4b89ff;
-    --color-secondary: #ff7e3d;
+    --color-primary: black;
+    --color-secondary: red;
   }
 
   * {

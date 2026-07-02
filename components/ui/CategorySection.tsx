@@ -70,7 +70,7 @@ export const CategorySection = () => {
                             prevEl: '.cat-prev',
                             nextEl: '.cat-next',
                         }}
-                        pagination={{ clickable: true }}
+                       
                         breakpoints={{
                             640: { slidesPerView: 3.5, spaceBetween: 20 },
                             768: { slidesPerView: 4.5, spaceBetween: 24 },
